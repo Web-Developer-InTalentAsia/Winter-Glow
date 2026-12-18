@@ -46,3 +46,11 @@ Cross-Origin-Embedder-Policy: require-corp
 ## Dependencies
 
 Background removal uses `@imgly/background-removal`, distributed under AGPL-3.0; review its license before distributing or deploying the application.
+
+## GitHub Pages
+
+Live site: https://web-developer-intalentasia.github.io/Winter-Glow/
+
+Pushing to `main` runs `.github/workflows/deploy.yml`, checks TypeScript, builds with the `/Winter-Glow/` base path, and deploys to GitHub Pages.
+
+A bundled MIT-licensed `coi-serviceworker` supplies cross-origin isolation on static hosts for background removal. First-time visitors may see one automatic reload before editing begins. Its license is included in `public/coi-serviceworker.LICENSE.txt`.
