@@ -326,3 +326,9 @@ textarea, input { min-width: 0; }
 .card-surface { container-type: inline-size; }
 .card-brand-mark { position: absolute; z-index: 20; left: 30%; width: 40%; bottom: 3%; text-align: center; pointer-events: none; font-family: var(--font-display); font-size: 2.416667cqw; font-weight: 500; line-height: 1; letter-spacing: .04em; }
 .card-brand-mark span { display: inline-block; }
+
+.photo-framing { margin-top: 14px; padding: 13px; background: #edf1e5; border-radius: 6px; }
+.photo-framing label { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: #28452e; }
+.studio-controls .photo-framing input[type=range] { display: block; width: 100%; margin-block: 12px; padding: 0; accent-color: #356346; cursor: pointer; }
+.photo-framing button { font-size: 10px; color: #8e293a; text-decoration: underline; cursor: pointer; }
+.card-surface:focus-visible { outline: 3px solid #c59a3f; outline-offset: 4px; }

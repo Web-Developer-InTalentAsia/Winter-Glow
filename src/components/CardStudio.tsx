@@ -183,6 +183,11 @@ export const CardStudio: React.FC<CardStudioProps> = ({ state, setState }) => {
             </button>
           </div>
 
+          {state.photoDataUrl && <div className="photo-framing">
+            <label htmlFor="photo-zoom">Photo zoom <span>{Math.round(state.photoZoom * 100)}%</span></label>
+            <input id="photo-zoom" type="range" min="1" max="2.5" step="0.05" value={state.photoZoom} onChange={event => setState(previous => ({ ...previous, photoZoom: Number(event.target.value) }))} />
+            <button type="button" onClick={() => setState(previous => ({ ...previous, photoZoom: 1, photoOffsetX: 0, photoOffsetY: 0 }))}>Reset photo position</button>
+          </div>}
           {photoStatus && <p className="photo-processing" role="status">{photoStatus}</p>}
           <input
             ref={fileInputRef}
@@ -226,7 +231,7 @@ export const CardStudio: React.FC<CardStudioProps> = ({ state, setState }) => {
                 >
                   <div className="template-thumbnail" aria-hidden="true">
                     <div className="template-thumbnail-content">
-                      <GreetingCardPreview state={{ ...state, themeId: theme.id }} onUpdatePan={() => {}} onTriggerUpload={() => {}} />
+                      <GreetingCardPreview miniature state={{ ...state, themeId: theme.id }} onUpdatePan={() => {}} onTriggerUpload={() => {}} />
                     </div>
                   </div>
                   <div className="flex items-center justify-between gap-2 mt-3">
