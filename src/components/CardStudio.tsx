@@ -16,51 +16,29 @@ export const CardStudio: React.FC<CardStudioProps> = ({ state, setState }) => {
   const [isExporting, setIsExporting] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
 
-  const [isRemoving, setIsRemoving] = useState(false);
   const [photoStatus, setPhotoStatus] = useState('');
-  const [originalPhoto, setOriginalPhoto] = useState<string | null>(null);
-  const [cutoutPhoto, setCutoutPhoto] = useState<string | null>(null);
+  const [isLoadingPhoto, setIsLoadingPhoto] = useState(false);
   const photoJob = useRef(0);
-  const readPhoto = (blob: Blob) => new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result as string);
-    reader.onerror = () => reject(new Error('Cannot read this image.'));
-    reader.readAsDataURL(blob);
-  });
-  const processPhoto = async (source: Blob | string) => {
-    const job = ++photoJob.current;
-    setIsRemoving(true);
-    setCutoutPhoto(null);
-    setPhotoStatus('Opening photo...');
-    try {
-      const original = typeof source === 'string' ? source : await readPhoto(source);
-      if (job !== photoJob.current) return;
-      setOriginalPhoto(original);
-      setState(prev => ({ ...prev, photoDataUrl: original, photoZoom: 1, photoOffsetX: 0, photoOffsetY: 0 }));
-      setPhotoStatus('Removing background. The first photo takes a little longer...');
-      const { removeBackground } = await import('@imgly/background-removal');
-      const blob = await removeBackground(source, {
-        model: 'isnet_quint8',
-        proxyToWorker: true,
-        progress: (key, current, total) => {
-          if (job === photoJob.current && key.startsWith('fetch') && total > 0)
-            setPhotoStatus('Preparing background remover: ' + Math.round(current / total * 100) + '%');
-        },
-      });
-      const cutout = await readPhoto(blob);
-      if (job !== photoJob.current) return;
-      setCutoutPhoto(cutout);
-      setState(prev => ({ ...prev, photoDataUrl: cutout }));
-      setPhotoStatus('Background removed. Your photo is ready.');
-    } catch {
-      if (job === photoJob.current) setPhotoStatus('Could not remove the background. Your original photo is kept. Check your connection and retry.');
-    } finally {
-      if (job === photoJob.current) setIsRemoving(false);
-    }
+  const applyPhoto = (photoDataUrl: string) => {
+    setState(prev => ({ ...prev, photoDataUrl, photoZoom: 1, photoOffsetX: 0, photoOffsetY: 0 }));
   };
   const handleFile = (file: File) => {
     if (!file.type.startsWith('image/')) { setPhotoStatus('Please choose an image file.'); return; }
-    void processPhoto(file);
+    const job = ++photoJob.current;
+    setPhotoStatus('');
+    setIsLoadingPhoto(true);
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (job !== photoJob.current) return;
+      if (typeof reader.result === 'string') applyPhoto(reader.result);
+      setIsLoadingPhoto(false);
+    };
+    reader.onerror = () => {
+      if (job !== photoJob.current) return;
+      setPhotoStatus('Could not open this photo. Please try another image.');
+      setIsLoadingPhoto(false);
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleDownload = async () => {
@@ -154,9 +132,9 @@ export const CardStudio: React.FC<CardStudioProps> = ({ state, setState }) => {
         </div>
         <p className="preview-caption">{state.photoDataUrl ? "Drag your photo to find the perfect position." : "Your photo. Your words. Ready to send."}</p>
         <div className="preview-download-area">
-          <button type="button" onClick={handleDownload} disabled={isExporting || isRemoving} className="preview-download-button">
+          <button type="button" onClick={handleDownload} disabled={isExporting || isLoadingPhoto} className="preview-download-button">
             <Download className="w-4 h-4" />
-            {isRemoving ? 'Finishing your photo...' : isExporting ? 'Preparing image...' : 'Download PNG image'}
+            {isLoadingPhoto ? 'Opening your photo...' : isExporting ? 'Preparing image...' : 'Download PNG image'}
           </button>
           <span>1200 ? 1600 px ? Photo, greeting and decorations included</span>
           {statusMsg && <p role="status">{statusMsg}</p>}
@@ -175,7 +153,7 @@ export const CardStudio: React.FC<CardStudioProps> = ({ state, setState }) => {
               <button
                 type="button"
                 onClick={() =>
-                  { photoJob.current++; setIsRemoving(false); setOriginalPhoto(null); setCutoutPhoto(null); setPhotoStatus(''); setState((prev) => ({ ...prev, photoDataUrl: null })); }
+                  { photoJob.current++; setIsLoadingPhoto(false); setPhotoStatus(''); setState((prev) => ({ ...prev, photoDataUrl: null })); }
                 }
                 className="text-xs font-medium text-stone-500 hover:text-[#8C1D24] inline-flex items-center gap-1 cursor-pointer"
               >
@@ -205,12 +183,7 @@ export const CardStudio: React.FC<CardStudioProps> = ({ state, setState }) => {
             </button>
           </div>
 
-          <p className="photo-auto-note">Automatic background removal is on</p>
-          {photoStatus && <p className="photo-processing" role="status" aria-live="polite">{isRemoving && <span className="processing-dot" />}{photoStatus}</p>}
-          {originalPhoto && !isRemoving && <div className="photo-options">
-            <button type="button" onClick={() => setState(prev => ({ ...prev, photoDataUrl: originalPhoto }))}>Use original</button>
-            {cutoutPhoto ? <button type="button" onClick={() => setState(prev => ({ ...prev, photoDataUrl: cutoutPhoto }))}>Use cutout</button> : <button type="button" onClick={() => void processPhoto(originalPhoto)}>Retry removal</button>}
-          </div>}
+          {photoStatus && <p className="photo-processing" role="status">{photoStatus}</p>}
           <input
             ref={fileInputRef}
             type="file"
@@ -320,7 +293,7 @@ export const CardStudio: React.FC<CardStudioProps> = ({ state, setState }) => {
         <div className="pt-1 flex flex-col sm:flex-row gap-3">
           <button
             type="button"
-            disabled={isExporting || isRemoving}
+            disabled={isExporting || isLoadingPhoto}
             onClick={handleDownload}
             className="flex-1 min-h-[48px] px-5 py-3 rounded-xl bg-[#1F3D2B] text-white text-sm font-medium hover:bg-[#162D1F] disabled:opacity-60 inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
@@ -355,7 +328,10 @@ export const CardStudio: React.FC<CardStudioProps> = ({ state, setState }) => {
         onClose={() => setCameraOpen(false)}
         onCapture={(dataUrl) => {
           setCameraOpen(false);
-          void processPhoto(dataUrl);
+          photoJob.current++;
+          setIsLoadingPhoto(false);
+          setPhotoStatus('');
+          applyPhoto(dataUrl);
         }}
         onFallbackFile={handleFile}
       />

@@ -6,7 +6,7 @@ A Christmas photo greeting card studio built with React, TypeScript, and Vite.
 
 - Four red, black, and green Christmas card templates
 - Upload a photo or capture one with your camera
-- Automatic background removal with original/cutout switching
+- Uploads and camera photos keep their original backgrounds
 - Personal messages and signatures
 - Download a 1200 x 1600 PNG or share the card
 - Responsive Christmas studio with custom 3D artwork
@@ -21,7 +21,7 @@ npm run dev
 ```
 
 Open http://localhost:3000. Camera access requires localhost or HTTPS.
-Background removal downloads its model on first use and requires an internet connection.
+Background removal is disabled. Uploaded and captured photos are used with their original backgrounds.
 
 If Windows command scripts fail because the folder name contains `&`, run Vite directly:
 
