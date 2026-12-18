@@ -284,3 +284,7 @@ textarea, input { min-width: 0; }
 .preview-download-button:disabled { opacity: .65; cursor: wait; }
 .preview-download-area > span { display: block; margin-top: 9px; font-size: 10px; line-height: 1.6; color: #e6eacb; }
 .preview-download-area > p { margin-top: 10px; font-size: 11px; color: #fff1c9; line-height: 1.6; }
+
+.christmas-keepsake { width: 170px; aspect-ratio: 3 / 4; position: relative; margin: 0 auto 22px; background: #173b2c; border: 1px solid #bd9c59; box-shadow: 0 12px 22px #183c2920; transform: rotate(-4deg); }
+.christmas-keepsake img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
+.christmas-keepsake > span { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; color: #fff0cd; font-size: 24px; line-height: 1.15; padding-bottom: 4px; }
