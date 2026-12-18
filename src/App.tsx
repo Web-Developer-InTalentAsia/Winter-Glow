@@ -1,3 +1,4 @@
+import christmasWreathGifts3d from './assets/images/christmas-wreath-gifts-3d.png';
 import christmasCorners3d from './assets/images/christmas-corners-3d.png';
 import christmasTree3d from './assets/images/christmas-tree-gifts-3d.png';
 import { useState } from 'react';
@@ -72,7 +73,7 @@ export default function App() {
 
         <div className="christmas-section-label"><span />Make a little Christmas magic<span /></div>
         <CardStudio state={cardState} setState={setCardState} />
-        <div className="christmas-closing"><div className="christmas-keepsake" aria-hidden="true"><img src={christmasCorners3d} alt="" loading="lazy" /><span className="font-display">Merry<br /><em>Christmas</em></span></div><p className="font-display">A little joy, wrapped in a Christmas wish.</p><span>MAKE IT PERSONAL. SEND IT WITH LOVE.</span></div>
+        <div className="christmas-closing"><img className="closing-wreath-3d" src={christmasWreathGifts3d} alt="" aria-hidden="true" loading="lazy" /><div className="christmas-keepsake" aria-hidden="true"><img src={christmasCorners3d} alt="" loading="lazy" /><span className="font-display">Merry<br /><em>Christmas</em></span></div><p className="font-display">A little joy, wrapped in a Christmas wish.</p><span>MAKE IT PERSONAL. SEND IT WITH LOVE.</span></div>
       </main>
 
       <footer className="site-footer"><span className="font-display">Winter Glow</span><p>A little note. A lasting memory.</p><span className="footer-palette" aria-hidden="true"><i /><i /><i /></span></footer>

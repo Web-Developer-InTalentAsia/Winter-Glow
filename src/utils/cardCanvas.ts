@@ -1,4 +1,4 @@
-import { getCardDecorationUrl } from './cardDecorations';
+import { extraCardDecoration, getCardDecorationUrl } from './cardDecorations';
 import { CARD_THEMES, CardState, PhotoTone } from '../types/card';
 
 function loadImage(src: string): Promise<HTMLImageElement> {
@@ -408,6 +408,10 @@ export async function renderGreetingCardCanvas(
 
   const decorations = await loadImage(getCardDecorationUrl(state.themeId));
   ctx.drawImage(decorations, 0, 0, width, height);
+
+  const gifts = await loadImage(extraCardDecoration.src);
+  const d = extraCardDecoration;
+  ctx.drawImage(gifts, d.x / 1200 * width, d.y / 1600 * height, d.width / 1200 * width, d.height / 1600 * height);
 
   return canvas;
 }

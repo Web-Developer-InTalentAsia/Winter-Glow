@@ -1,3 +1,4 @@
+import christmasWreathGifts3d from '../assets/images/christmas-wreath-gifts-3d.png';
 import christmasCorners3d from '../assets/images/christmas-corners-3d.png';
 import { CardThemeId } from '../types/card';
 
@@ -5,3 +6,5 @@ import { CardThemeId } from '../types/card';
 export function getCardDecorationUrl(_themeId: CardThemeId): string {
   return christmasCorners3d;
 }
+
+export const extraCardDecoration = { src: christmasWreathGifts3d, x: 60, y: 1328, width: 240, height: 160 };

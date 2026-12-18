@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { ImagePlus } from 'lucide-react';
-import { getCardDecorationUrl } from '../utils/cardDecorations';
+import { extraCardDecoration, getCardDecorationUrl } from '../utils/cardDecorations';
 import { CARD_THEMES, CardState, PhotoTone } from '../types/card';
 
 interface GreetingCardPreviewProps {
@@ -121,6 +121,7 @@ export const GreetingCardPreview: React.FC<GreetingCardPreviewProps> = ({
         style={{ backgroundColor: theme.paperBg }}
       >
         <img src={getCardDecorationUrl(state.themeId)} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none z-10" />
+        <img src={extraCardDecoration.src} alt="" aria-hidden="true" className="absolute pointer-events-none z-10" style={{ left: '5%', bottom: '7%', width: '20%', aspectRatio: '3 / 2' }} />
         {/* Template 1: Classic Arch */}
         {state.themeId === 'arch' && (
           <div className="relative w-full h-full p-[4.5%] flex flex-col">
