@@ -1,3 +1,5 @@
+import christmasHolly3d from './assets/images/christmas-holly-bell-3d.png';
+import christmasLights3d from './assets/images/christmas-lights-3d.png';
 import christmasWreathGifts3d from './assets/images/christmas-wreath-gifts-3d.png';
 import christmasCorners3d from './assets/images/christmas-corners-3d.png';
 import christmasTree3d from './assets/images/christmas-tree-gifts-3d.png';
@@ -39,7 +41,7 @@ export default function App() {
     <div className="site-shell min-h-screen flex flex-col text-[#1F1C18]">
       <div className="season-strip">A PHOTO. A FEW WORDS. A CHRISTMAS TO REMEMBER.</div>
       <header className="site-header">
-        <div className="christmas-lights" aria-hidden="true">{Array.from({ length: 18 }, (_, i) => <i key={i} />)}</div>
+        <div className="christmas-lights lights-3d" aria-hidden="true">{[0, 1, 2].map(i => <img key={i} src={christmasLights3d} alt="" />)}</div>
         <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
           <span className="site-wordmark font-display text-2xl font-semibold tracking-wide whitespace-nowrap shrink-0">
             WINTER GLOW
@@ -59,7 +61,7 @@ export default function App() {
       <main className="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 py-8 sm:py-10">
         <section className="studio-hero">
           <div className="hero-copy">
-            <svg className="hero-holly" viewBox="0 0 160 110" aria-hidden="true"><path d="M72 71C42 77 25 45 12 20C39 24 59 27 72 59C71 31 99 17 128 10C122 40 106 60 81 69" fill="#2d7444"/><path d="M22 28L76 71L119 20" fill="none" stroke="#8bb271" strokeWidth="2"/><g fill="#c82e42" stroke="#fff1ce" strokeWidth="1.5"><circle cx="70" cy="72" r="11"/><circle cx="87" cy="68" r="10"/><circle cx="84" cy="85" r="10"/></g></svg>
+            <img className="hero-holly holly-3d" src={christmasHolly3d} alt="" aria-hidden="true" />
             <p className="hero-eyebrow">THE CHRISTMAS CARD STUDIO</p>
             <h1 className="font-display">Good moments.<br /><em>Warm wishes.</em></h1>
             <p className="hero-description">Turn a favourite photo into a Christmas card.<br className="hidden sm:block" /> Make it yours, then send a little joy.</p>
@@ -71,12 +73,12 @@ export default function App() {
           </div>
         </section>
 
-        <div className="christmas-section-label"><span />Make a little Christmas magic<span /></div>
+        <div className="christmas-section-label"><img src={christmasHolly3d} alt="" aria-hidden="true" />Make a little Christmas magic<img src={christmasHolly3d} alt="" aria-hidden="true" /></div>
         <CardStudio state={cardState} setState={setCardState} />
         <div className="christmas-closing"><img className="closing-wreath-3d" src={christmasWreathGifts3d} alt="" aria-hidden="true" loading="lazy" /><div className="christmas-keepsake" aria-hidden="true"><img src={christmasCorners3d} alt="" loading="lazy" /><span className="font-display">Merry<br /><em>Christmas</em></span></div><p className="font-display">A little joy, wrapped in a Christmas wish.</p><span>MAKE IT PERSONAL. SEND IT WITH LOVE.</span></div>
       </main>
 
-      <footer className="site-footer"><span className="font-display">Winter Glow</span><p>A little note. A lasting memory.</p><span className="footer-palette" aria-hidden="true"><i /><i /><i /></span></footer>
+      <footer className="site-footer"><span className="font-display">Winter Glow</span><p>A little note. A lasting memory.</p><img className="footer-holly-3d" src={christmasHolly3d} alt="" aria-hidden="true" loading="lazy" /></footer>
 
       <QrModal isOpen={qrOpen} onClose={() => setQrOpen(false)} />
     </div>

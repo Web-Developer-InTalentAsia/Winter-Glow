@@ -1,4 +1,4 @@
-import { extraCardDecoration, getCardDecorationUrl } from './cardDecorations';
+import { cardHolly3d, extraCardDecoration, getCardDecorationUrl } from './cardDecorations';
 import { CARD_THEMES, CardState, PhotoTone } from '../types/card';
 
 function loadImage(src: string): Promise<HTMLImageElement> {
@@ -96,25 +96,6 @@ function drawArchPath(
   ctx.arc(x + radius, y + radius, radius, Math.PI, 0, false);
   ctx.lineTo(x + w, y + h);
   ctx.closePath();
-}
-
-function drawDiamondOrnament(
-  ctx: CanvasRenderingContext2D,
-  cx: number,
-  cy: number,
-  size: number,
-  color: string
-) {
-  ctx.save();
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  ctx.moveTo(cx, cy - size);
-  ctx.lineTo(cx + size * 0.75, cy);
-  ctx.lineTo(cx, cy + size);
-  ctx.lineTo(cx - size * 0.75, cy);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
 }
 
 export async function renderGreetingCardCanvas(
@@ -267,7 +248,8 @@ export async function renderGreetingCardCanvas(
     ctx.font = '500 84px "Bodoni Moda", Georgia, serif';
     ctx.fillText(state.headline.trim() || 'Merry Christmas', centerX, y);
 
-    drawDiamondOrnament(ctx, centerX, y + 38, 7, theme.accentColor);
+    const holly = await loadImage(cardHolly3d);
+    ctx.drawImage(holly, centerX - 33, y + 12, 66, 44);
 
     y += 92;
     ctx.fillStyle = theme.bodyColor;

@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { ImagePlus } from 'lucide-react';
-import { extraCardDecoration, getCardDecorationUrl } from '../utils/cardDecorations';
+import { cardHolly3d, extraCardDecoration, getCardDecorationUrl } from '../utils/cardDecorations';
 import { CARD_THEMES, CardState, PhotoTone } from '../types/card';
 
 interface GreetingCardPreviewProps {
@@ -211,13 +211,7 @@ export const GreetingCardPreview: React.FC<GreetingCardPreviewProps> = ({
                 >
                   {state.headline.trim() || 'Merry Christmas'}
                 </h2>
-                <span
-                  aria-hidden="true"
-                  className="text-[10px] my-1.5"
-                  style={{ color: theme.accentColor }}
-                >
-                  ◆
-                </span>
+                <img src={cardHolly3d} alt="" aria-hidden="true" className="w-[8%] aspect-[3/2] object-contain my-1" />
                 {state.message.trim() && (
                   <p
                     className="text-[10.5px] sm:text-[11.5px] leading-[1.45] max-w-[92%] line-clamp-3"

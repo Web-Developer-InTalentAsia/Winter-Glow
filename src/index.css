@@ -136,13 +136,6 @@ textarea, input { min-width: 0; }
 .hero-steps b { color: #9c2935; font-size: 9px; border-bottom: 1px solid #caa69d; padding-bottom: 2px; }
 .hero-art { position: relative; min-height: 350px; background: #233d2b; overflow: hidden; }
 .hero-art::before { content: ''; position: absolute; right: 0; top: 0; height: 100%; width: 25%; background: #18251e; border-left: 1px solid #43503f; }
-.hero-paper { position: absolute; width: 174px; height: 230px; padding: 23px 15px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 9px 15px #00000024; }
-.hero-paper span { font-size: 7px; letter-spacing: .16em; }
-.hero-paper strong { font: 500 27px/1.2 var(--font-display); }
-.hero-paper i { font: italic 11px var(--font-display); }
-.paper-green { left: 12%; top: 42px; background: #e8e6d7; color: #26452e; transform: rotate(-10deg); border: 8px solid #f8f2e2; outline: 1px solid #b9bba9; }
-.paper-red { left: 43%; top: 72px; background: #96303a; color: #fff0d6; transform: rotate(8deg); border: 1px solid #b66b68; }
-.paper-red strong { font-size: 25px; }
 .hero-art-caption { position: absolute; bottom: 17px; width: 100%; text-align: center; font-size: 7px; color: #cfdbc5; letter-spacing: .22em; }
 .site-shell .preview-panel { border-color: #294733; border-radius: 8px; background: #203829; }
 .site-shell .preview-heading { background: #19281e; color: #f2e6cd; border-color: #40543e; }
@@ -161,10 +154,6 @@ textarea, input { min-width: 0; }
 .site-footer { margin-top: 24px; padding: 28px max(24px,calc((100vw - 1088px)/2)); display: flex; align-items: center; justify-content: space-between; gap: 20px; background: #191f1b; color: #eee4cd; border-top: 5px solid #9c2935; }
 .site-footer > span:first-child { font-size: 25px; white-space: nowrap; }
 .site-footer p { font-size: 11px; color: #bcc6b7; }
-.footer-palette { display: flex; gap: 5px; }
-.footer-palette i { width: 15px; height: 25px; background: #a63640; }
-.footer-palette i:nth-child(2) { background: #eee4cd; }
-.footer-palette i:nth-child(3) { background: #41654a; }
 @media(max-width: 767px) {
   .studio-hero { grid-template-columns: 1fr; }
   .hero-copy { padding: 30px 24px; }
@@ -189,7 +178,6 @@ textarea, input { min-width: 0; }
 .hero-copy { background: #f2ead5; border-bottom: 5px solid #b32234; }
 .hero-art { background: #305e3b; border-bottom: 5px solid #c7a34e; }
 .hero-art::before { background: #23462d; }
-.paper-red { background: #b22c3a; }
 .site-shell .preview-stage { background: repeating-linear-gradient(0deg,transparent 0 39px,#c2a0520c 39px 40px),repeating-linear-gradient(90deg,#30523a 0 39px,#c2a05220 39px 40px); }
 .studio-controls .template-choice { border-top: 3px solid #a12a36; }
 .studio-controls .template-choice:nth-child(2n) { border-top-color: #375d3b; }
@@ -211,8 +199,6 @@ textarea, input { min-width: 0; }
 .hero-eyebrow { color: #a92539; }
 .hero-art { background: #32804b; border-bottom-color: #e7bd4d; }
 .hero-art::before { background: #205b3a; border-left-color: #6e9a56; }
-.paper-green { background: #e4edcf; border-color: #fff9e6; color: #225336; }
-.paper-red { background: #c33248; border-color: #ed8c85; color: #fff3d1; }
 .hero-art-caption { color: #fff0c8; }
 .hero-steps b { color: #b8263d; }
 .site-shell .preview-panel { border-color: #2f7146; background: #2f7146; }
@@ -240,37 +226,16 @@ textarea, input { min-width: 0; }
 .photo-processing { background: #edf4d7; border-color: #bdd29a; }
 .site-footer { background: #183c29; border-top-color: #c52d43; }
 .site-footer p { color: #d0dfbe; }
-.footer-palette i { background: #df4353; }
-.footer-palette i:nth-child(2) { background: #f5cd66; }
-.footer-palette i:nth-child(3) { background: #62a45e; }
 
 /* Christmas decorations stay outside the editing controls. */
 .site-header { position: relative; padding-top: 15px; }
-.christmas-lights { position: absolute; top: 0; left: 0; width: 100%; height: 19px; display: flex; justify-content: space-around; border-top: 1px solid #102c1c; pointer-events: none; overflow: hidden; }
-.christmas-lights i { position: relative; display: block; width: 7px; height: 11px; margin-top: 4px; border-radius: 3px 3px 6px 6px; background: #f3d273; box-shadow: 0 0 9px #f3d27370; transform: rotate(12deg); }
-.christmas-lights i::before { content: ''; position: absolute; width: 4px; height: 5px; background: #122f21; top: -4px; left: 1.5px; }
-.christmas-lights i:nth-child(3n) { background: #ec5660; box-shadow: 0 0 9px #ec566075; transform: rotate(-15deg); }
-.christmas-lights i:nth-child(3n + 1) { background: #a5cd78; box-shadow: 0 0 9px #a5cd7870; }
 .hero-holly { position: absolute; width: 96px; height: 66px; right: 12px; top: 10px; pointer-events: none; opacity: .95; }
 .hero-eyebrow { padding-right: 65px; }
-.hanging-ornament { position: absolute; top: 22px; width: 29px; height: 32px; border-radius: 50%; z-index: 2; background: #eac465; border: 1px solid #f9df93; box-shadow: inset -5px -3px 0 #bb8f3b55; }
-.hanging-ornament::before { content: ''; position: absolute; width: 1px; height: 30px; background: #ebd6a4; bottom: 100%; left: 50%; }
-.hanging-ornament::after { content: ''; position: absolute; width: 7px; height: 11px; top: 6px; left: 5px; background: #fff5d3; opacity: .55; border-radius: 50%; transform: rotate(25deg); }
-.ornament-gold { left: 12%; }
-.ornament-red { right: 12%; top: 49px; width: 35px; height: 38px; background: #c83b4c; border-color: #eb7f82; box-shadow: inset -5px -3px 0 #8d223955; }
-.ornament-red::before { height: 52px; }
-.hero-star { position: absolute; right: 18px; bottom: 42px; width: 42px; transform: rotate(10deg); }
 .christmas-section-label { display: flex; align-items: center; justify-content: center; gap: 16px; margin: -7px 0 24px; color: #9f2b3b; font: italic 18px var(--font-display); text-align: center; }
 .christmas-section-label > span { width: 46px; height: 1px; background: #c7a458; }
 .christmas-closing { text-align: center; padding: 44px 15px 12px; }
 .christmas-closing p { font-size: clamp(20px,3vw,28px); color: #2c613a; margin-top: 16px; }
 .christmas-closing > span { display: block; margin-top: 9px; font-size: 8px; letter-spacing: .2em; color: #9d3341; }
-.gift-stack { height: 58px; display: flex; justify-content: center; align-items: flex-end; gap: 6px; }
-.gift-stack i { display: block; width: 38px; height: 35px; background: #b83447; position: relative; border-top: 5px solid #d74d5e; }
-.gift-stack i:nth-child(2) { height: 52px; width: 43px; background: #38734b; border-top-color: #599866; }
-.gift-stack i:nth-child(3) { height: 28px; width: 32px; background: #dab65b; border-top-color: #edd084; }
-.gift-stack i::before { content: ''; position: absolute; top: -5px; bottom: 0; width: 6px; background: #fff0be; left: calc(50% - 3px); }
-.gift-stack i::after { content: ''; position: absolute; top: -14px; left: calc(50% - 11px); width: 22px; height: 9px; border: 3px solid #f5dda0; border-radius: 70% 70% 20% 20%; }
 @media(max-width: 380px) { .hero-holly { width: 75px; right: 3px; } .christmas-section-label { font-size: 15px; gap: 9px; } .christmas-section-label > span { width: 24px; } }
 
 .hero-art.hero-art-3d { display: flex; align-items: center; justify-content: center; min-height: 390px; background: radial-gradient(ellipse at 50% 45%, #538251 0%, #285c3c 62%, #19432f 100%); }
@@ -292,3 +257,12 @@ textarea, input { min-width: 0; }
 .christmas-closing { position: relative; isolation: isolate; min-height: 355px; }
 .closing-wreath-3d { position: absolute; width: clamp(190px, 28vw, 290px); height: auto; left: max(0px, calc(50% - 390px)); top: 52px; pointer-events: none; z-index: -1; }
 @media(max-width: 640px) { .closing-wreath-3d { position: static; width: 210px; margin: 0 auto 20px; } }
+
+.site-header { padding-top: 32px; }
+.christmas-lights.lights-3d { position: absolute; display: flex; top: -10px; left: 0; width: 100%; height: 58px; overflow: hidden; pointer-events: none; border: 0; }
+.lights-3d img { display: block; width: 33.333%; height: 58px; object-fit: fill; }
+.hero-holly.holly-3d { width: 100px; height: 74px; object-fit: contain; top: 5px; right: 8px; }
+.christmas-section-label > img { width: 48px; height: 34px; object-fit: contain; }
+.christmas-section-label > img:last-child { transform: scaleX(-1); }
+.footer-holly-3d { width: 76px; height: 52px; object-fit: contain; }
+@media(max-width: 640px) { .lights-3d img { width: 50%; } .lights-3d img:last-child { display: none; } .hero-holly.holly-3d { width: 80px; } .christmas-section-label > img { width: 34px; height: 26px; } }
