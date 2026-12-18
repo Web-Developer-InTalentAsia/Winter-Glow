@@ -322,3 +322,7 @@ textarea, input { min-width: 0; }
   .template-choice:hover { transform: none; }
   .motion-toggle { display: none; }
 }
+
+.card-surface { container-type: inline-size; }
+.card-brand-mark { position: absolute; z-index: 20; left: 30%; width: 40%; bottom: 3%; text-align: center; pointer-events: none; font-family: var(--font-display); font-size: 2.416667cqw; font-weight: 500; line-height: 1; letter-spacing: .04em; }
+.card-brand-mark span { display: inline-block; }

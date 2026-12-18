@@ -1,4 +1,4 @@
-import { cardHolly3d, extraCardDecoration, getCardDecorationUrl } from './cardDecorations';
+import { cardLights3d, cardHolly3d, extraCardDecoration, getCardDecorationUrl } from './cardDecorations';
 import { CARD_THEMES, CardState, PhotoTone } from '../types/card';
 
 function loadImage(src: string): Promise<HTMLImageElement> {
@@ -394,6 +394,16 @@ export async function renderGreetingCardCanvas(
   const gifts = await loadImage(extraCardDecoration.src);
   const d = extraCardDecoration;
   ctx.drawImage(gifts, d.x / 1200 * width, d.y / 1600 * height, d.width / 1200 * width, d.height / 1600 * height);
+
+  const lights = await loadImage(cardLights3d.src);
+  const l = cardLights3d;
+  ctx.drawImage(lights, l.x / 1200 * width, l.y / 1600 * height, l.width / 1200 * width, l.height / 1600 * height);
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = theme.headlineColor;
+  ctx.font = '500 29px "Bodoni Moda", Georgia, serif';
+  ctx.fillText('Winter Glow', width / 2, height * 0.968, width * 0.4);
+  ctx.restore();
 
   return canvas;
 }

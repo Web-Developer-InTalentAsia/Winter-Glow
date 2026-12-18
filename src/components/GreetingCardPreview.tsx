@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { ImagePlus } from 'lucide-react';
-import { cardHolly3d, extraCardDecoration, getCardDecorationUrl } from '../utils/cardDecorations';
+import { cardLights3d, cardHolly3d, extraCardDecoration, getCardDecorationUrl } from '../utils/cardDecorations';
 import { CARD_THEMES, CardState, PhotoTone } from '../types/card';
 
 interface GreetingCardPreviewProps {
@@ -117,11 +117,13 @@ export const GreetingCardPreview: React.FC<GreetingCardPreviewProps> = ({
   return (
     <div className="w-full max-w-[440px] mx-auto">
       <div
-        className="relative w-full aspect-[3/4] rounded-[4px] overflow-hidden shadow-[0_12px_28px_-10px_rgba(24,20,16,0.22)] select-none"
+        className="card-surface relative w-full aspect-[3/4] rounded-[4px] overflow-hidden shadow-[0_12px_28px_-10px_rgba(24,20,16,0.22)] select-none"
         style={{ backgroundColor: theme.paperBg }}
       >
         <img src={getCardDecorationUrl(state.themeId)} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none z-10" />
         <img src={extraCardDecoration.src} alt="" aria-hidden="true" className="absolute pointer-events-none z-10" style={{ left: '5%', bottom: '7%', width: '20%', aspectRatio: '3 / 2' }} />
+        <img src={cardLights3d.src} alt="" aria-hidden="true" className="absolute pointer-events-none z-10" style={{ left: '18.333333%', top: 0, width: '63.333333%', height: '8.75%' }} />
+        <div className="card-brand-mark" style={{ color: theme.headlineColor }}><span>Winter Glow</span></div>
         {/* Template 1: Classic Arch */}
         {state.themeId === 'arch' && (
           <div className="relative w-full h-full p-[4.5%] flex flex-col">
@@ -194,7 +196,7 @@ export const GreetingCardPreview: React.FC<GreetingCardPreviewProps> = ({
                 className="text-[9px] sm:text-[10px] font-semibold tracking-[0.26em] uppercase"
                 style={{ color: theme.accentColor }}
               >
-                Winter Glow
+                  CHRISTMAS WISHES
               </p>
 
               {/* Classic White Photo Mat */}
@@ -299,7 +301,7 @@ export const GreetingCardPreview: React.FC<GreetingCardPreviewProps> = ({
                 className="text-[9px] sm:text-[10px] font-semibold tracking-[0.26em] uppercase"
                 style={{ color: theme.accentColor }}
               >
-                Winter Glow
+                  CHRISTMAS WISHES
               </p>
 
               <div
