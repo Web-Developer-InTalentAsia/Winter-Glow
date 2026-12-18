@@ -266,3 +266,59 @@ textarea, input { min-width: 0; }
 .christmas-section-label > img:last-child { transform: scaleX(-1); }
 .footer-holly-3d { width: 76px; height: 52px; object-fit: contain; }
 @media(max-width: 640px) { .lights-3d img { width: 50%; } .lights-3d img:last-child { display: none; } .hero-holly.holly-3d { width: 80px; } .christmas-section-label > img { width: 34px; height: 26px; } }
+
+/* Gentle motion for the studio; exported card artwork stays still. */
+.header-actions { display: flex; align-items: center; gap: 9px; }
+.motion-toggle { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 40px; background: #284e35; border: 1px solid #83a27b; border-radius: 6px; color: #fff0ca; cursor: pointer; }
+.motion-toggle:hover { background: #386346; }
+.motion-toggle:focus-visible { outline-color: #ffe5a1; }
+@keyframes festive-float {
+  0%, 100% { transform: translateY(0) rotate(-.5deg); }
+  50% { transform: translateY(-7px) rotate(.5deg); }
+}
+@keyframes festive-twinkle {
+  0%, 100% { opacity: .78; }
+  50% { opacity: 1; }
+}
+@keyframes holly-sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes studio-entrance {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .christmas-tree-3d { animation: festive-float 7s ease-in-out infinite; }
+  .lights-3d img { animation: festive-twinkle 4s ease-in-out infinite; }
+  .lights-3d img:nth-child(2) { animation-delay: -1.3s; }
+  .lights-3d img:nth-child(3) { animation-delay: -2.6s; }
+  .hero-holly.holly-3d, .footer-holly-3d { transform-origin: 50% 70%; animation: holly-sway 8s ease-in-out infinite; }
+  .footer-holly-3d { animation-delay: -3s; }
+  .hero-copy > :not(.hero-holly) { animation: studio-entrance .65s ease-out backwards; }
+  .hero-copy h1 { animation-delay: .08s; }
+  .hero-description { animation-delay: .16s; }
+  .hero-steps { animation-delay: .24s; }
+  .preview-panel { animation: studio-entrance .65s .15s ease-out backwards; }
+  .studio-controls { animation: studio-entrance .65s .25s ease-out backwards; }
+}
+.site-shell[data-motion=paused] .christmas-tree-3d,
+.site-shell[data-motion=paused] .lights-3d img,
+.site-shell[data-motion=paused] .hero-holly.holly-3d,
+.site-shell[data-motion=paused] .footer-holly-3d { animation-play-state: paused; }
+.site-shell[data-motion=paused] .hero-copy > :not(.hero-holly),
+.site-shell[data-motion=paused] .preview-panel,
+.site-shell[data-motion=paused] .studio-controls { animation: none; }
+.site-shell button { transition-property: background-color, border-color, box-shadow, transform; transition-duration: .2s; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .template-choice:hover { transform: translateY(-4px); box-shadow: 0 8px 16px #173b2c18; }
+  .preview-download-button:hover:not(:disabled), .header-share:hover { transform: translateY(-2px); box-shadow: 0 5px 12px #132d2420; }
+  .christmas-keepsake { transition: transform .35s ease, box-shadow .35s ease; }
+  .christmas-keepsake:hover { transform: rotate(-1deg) translateY(-4px); box-shadow: 0 16px 26px #183c292b; }
+}
+.site-shell button:active:not(:disabled) { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .christmas-tree-3d, .lights-3d img, .hero-holly.holly-3d, .footer-holly-3d { animation: none !important; }
+  .template-choice:hover { transform: none; }
+  .motion-toggle { display: none; }
+}

@@ -4,7 +4,7 @@ import christmasWreathGifts3d from './assets/images/christmas-wreath-gifts-3d.pn
 import christmasCorners3d from './assets/images/christmas-corners-3d.png';
 import christmasTree3d from './assets/images/christmas-tree-gifts-3d.png';
 import { useState } from 'react';
-import { QrCode } from 'lucide-react';
+import { Pause, Play, QrCode } from 'lucide-react';
 import { CardStudio } from './components/CardStudio';
 import { QrModal } from './components/QrModal';
 import {
@@ -36,25 +36,40 @@ function parseInitialCard(): CardState {
 export default function App() {
   const [cardState, setCardState] = useState<CardState>(parseInitialCard);
   const [qrOpen, setQrOpen] = useState(false);
+  const [motionPaused, setMotionPaused] = useState(() => {
+    try { return localStorage.getItem('winter-glow-motion') === 'paused'; }
+    catch { return false; }
+  });
+  const toggleMotion = () => {
+    setMotionPaused(previous => {
+      const next = !previous;
+      try { localStorage.setItem('winter-glow-motion', next ? 'paused' : 'playing'); } catch {}
+      return next;
+    });
+  };
 
   return (
-    <div className="site-shell min-h-screen flex flex-col text-[#1F1C18]">
+    <div className="site-shell min-h-screen flex flex-col text-[#1F1C18]" data-motion={motionPaused ? 'paused' : 'playing'}>
       <div className="season-strip">A PHOTO. A FEW WORDS. A CHRISTMAS TO REMEMBER.</div>
       <header className="site-header">
         <div className="christmas-lights lights-3d" aria-hidden="true">{[0, 1, 2].map(i => <img key={i} src={christmasLights3d} alt="" />)}</div>
         <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-          <span className="site-wordmark font-display text-2xl font-semibold tracking-wide whitespace-nowrap shrink-0">
+          <span className="site-wordmark font-display text-lg sm:text-2xl font-semibold tracking-wide whitespace-nowrap shrink-0">
             WINTER GLOW
           </span>
 
+          <div className="header-actions">
+          <button type="button" className="motion-toggle" onClick={toggleMotion} aria-pressed={motionPaused} aria-label={motionPaused ? 'Resume decorative animations' : 'Pause decorative animations'} title={motionPaused ? 'Resume animations' : 'Pause animations'}>{motionPaused ? <Play size={16} /> : <Pause size={16} />}</button>
           <button
             type="button"
+            aria-label="Share site QR code"
             onClick={() => setQrOpen(true)}
             className="header-share min-h-[40px] px-4 py-2 rounded-xl border border-[#D8D0C5] bg-white text-[#1F1C18] text-xs sm:text-sm font-medium hover:bg-[#FAF8F5] inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <QrCode className="w-4 h-4 text-[#1F3D2B]" />
-            <span>Share QR</span>
+            <span className="hidden sm:inline">Share QR</span>
           </button>
+          </div>
         </div>
       </header>
 
