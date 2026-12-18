@@ -277,3 +277,10 @@ textarea, input { min-width: 0; }
 .hero-art-3d::before { display: none; }
 .christmas-tree-3d { width: min(94%, 390px); height: 365px; object-fit: contain; padding: 6px 0 21px; filter: drop-shadow(0 12px 12px #0b241c40); }
 @media(max-width: 767px) { .hero-art.hero-art-3d { min-height: 330px; } .christmas-tree-3d { height: 315px; width: min(92%, 340px); } }
+
+.preview-download-area { padding: 0 22px 23px; text-align: center; }
+.preview-download-button { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 48px; padding: 12px 18px; background: #fff0bf; color: #31472b; border: 1px solid #e4c16c; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background .15s; }
+.preview-download-button:hover { background: #ffe39a; }
+.preview-download-button:disabled { opacity: .65; cursor: wait; }
+.preview-download-area > span { display: block; margin-top: 9px; font-size: 10px; line-height: 1.6; color: #e6eacb; }
+.preview-download-area > p { margin-top: 10px; font-size: 11px; color: #fff1c9; line-height: 1.6; }

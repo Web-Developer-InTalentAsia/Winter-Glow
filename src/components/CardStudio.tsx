@@ -71,6 +71,7 @@ export const CardStudio: React.FC<CardStudioProps> = ({ state, setState }) => {
       const blob = await new Promise<Blob | null>((resolve) =>
         canvas.toBlob((b) => resolve(b), 'image/png')
       );
+      if (!blob) throw new Error('Could not create the card image.');
       if (blob) {
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
@@ -79,8 +80,8 @@ export const CardStudio: React.FC<CardStudioProps> = ({ state, setState }) => {
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-        setStatusMsg('Saved to your device.');
+        window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+        setStatusMsg('PNG download started. Check your Downloads folder.');
       }
     } catch {
       setStatusMsg('Could not save card. Please try again.');
@@ -121,12 +122,12 @@ export const CardStudio: React.FC<CardStudioProps> = ({ state, setState }) => {
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-        URL.revokeObjectURL(url);
+        window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
         setStatusMsg('Saved PNG so you can share it anywhere.');
       }
     } catch (err) {
       if ((err as Error)?.name !== 'AbortError') {
-        setStatusMsg('Use Save Greeting Card to download and share.');
+        setStatusMsg('Use Download PNG image to save and share your card.');
       }
     } finally {
       setIsExporting(false);
@@ -152,6 +153,14 @@ export const CardStudio: React.FC<CardStudioProps> = ({ state, setState }) => {
         />
         </div>
         <p className="preview-caption">{state.photoDataUrl ? "Drag your photo to find the perfect position." : "Your photo. Your words. Ready to send."}</p>
+        <div className="preview-download-area">
+          <button type="button" onClick={handleDownload} disabled={isExporting || isRemoving} className="preview-download-button">
+            <Download className="w-4 h-4" />
+            {isRemoving ? 'Finishing your photo...' : isExporting ? 'Preparing image...' : 'Download PNG image'}
+          </button>
+          <span>1200 ? 1600 px ? Photo, greeting and decorations included</span>
+          {statusMsg && <p role="status">{statusMsg}</p>}
+        </div>
       </div>
 
       {/* Right: Studio Controls */}
@@ -316,7 +325,7 @@ export const CardStudio: React.FC<CardStudioProps> = ({ state, setState }) => {
             className="flex-1 min-h-[48px] px-5 py-3 rounded-xl bg-[#1F3D2B] text-white text-sm font-medium hover:bg-[#162D1F] disabled:opacity-60 inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Download className="w-4 h-4" />
-            <span>{isExporting ? 'Preparing...' : 'Save Greeting Card'}</span>
+            <span>{isExporting ? 'Preparing...' : 'Download PNG image'}</span>
           </button>
 
           <button
