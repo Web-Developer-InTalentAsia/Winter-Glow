@@ -184,6 +184,10 @@ export const CardStudio: React.FC<CardStudioProps> = ({ state, setState }) => {
           </div>
 
           {state.photoDataUrl && <div className="photo-framing">
+            <div className="photo-fit-options" role="group" aria-label="Photo framing">
+              <button type="button" aria-pressed={state.photoFit !== 'cover'} onClick={() => setState(previous => ({ ...previous, photoFit: 'contain', photoZoom: 1, photoOffsetX: 0, photoOffsetY: 0 }))}>Full photo</button>
+              <button type="button" aria-pressed={state.photoFit === 'cover'} onClick={() => setState(previous => ({ ...previous, photoFit: 'cover', photoZoom: 1, photoOffsetX: 0, photoOffsetY: 0 }))}>Fill frame</button>
+            </div>
             <label htmlFor="photo-zoom">Photo zoom <span>{Math.round(state.photoZoom * 100)}%</span></label>
             <input id="photo-zoom" type="range" min="1" max="2.5" step="0.05" value={state.photoZoom} onChange={event => setState(previous => ({ ...previous, photoZoom: Number(event.target.value) }))} />
             <button type="button" onClick={() => setState(previous => ({ ...previous, photoZoom: 1, photoOffsetX: 0, photoOffsetY: 0 }))}>Reset photo position</button>

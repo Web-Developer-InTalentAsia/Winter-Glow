@@ -18,6 +18,7 @@ export interface CardState {
   themeId: CardThemeId;
   photoDataUrl: string | null;
   photoZoom: number;
+  photoFit: 'contain' | 'cover';
   photoOffsetX: number;
   photoOffsetY: number;
   photoTone: PhotoTone;
@@ -84,6 +85,7 @@ export const DEFAULT_CARD_STATE: CardState = {
   themeId: 'arch',
   photoDataUrl: null,
   photoZoom: 1,
+  photoFit: 'contain',
   photoOffsetX: 0,
   photoOffsetY: 0,
   photoTone: 'natural',

@@ -49,7 +49,7 @@ export const GreetingCardPreview: React.FC<GreetingCardPreviewProps> = ({ state,
           const bounds = event.currentTarget.getBoundingClientRect();
           const x = (event.clientX - bounds.left) / bounds.width * 1200;
           const y = (event.clientY - bounds.top) / bounds.height * 1600;
-          if (x < 220 || x > 980 || y < 235 || y > 945) return;
+          if (x < 190 || x > 1010 || y < 400 || y > 1130) return;
           event.currentTarget.setPointerCapture(event.pointerId);
           drag.current = { x: event.clientX, y: event.clientY, offsetX: state.photoOffsetX, offsetY: state.photoOffsetY };
         }}
