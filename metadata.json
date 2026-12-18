@@ -1,0 +1,6 @@
+{
+  "name": "Holly & Frame — QR Christmas Greeting Card Studio",
+  "description": "Scan a QR code to capture or upload your photo and craft a bespoke Merry Christmas greeting card ready to download and share.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
